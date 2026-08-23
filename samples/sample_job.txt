@@ -1,0 +1,140 @@
+JOB POSTING
+
+POSITION: Senior Python Developer
+COMPANY: Tech Solutions Inc.
+LOCATION: Remote (USA)
+SALARY: $130,000 - $160,000 per year
+JOB TYPE: Full-time
+
+ABOUT THE COMPANY
+Tech Solutions Inc. is a leading provider of enterprise software solutions with over 500 employees globally. 
+We work with Fortune 500 companies and startups to build scalable backend systems and APIs.
+
+JOB DESCRIPTION
+We are seeking an experienced Senior Python Developer to join our backend engineering team. 
+You will be responsible for designing, developing, and maintaining production-grade Python applications 
+that serve millions of users daily.
+
+KEY RESPONSIBILITIES
+• Design and develop high-performance REST APIs using Django, Flask, or FastAPI
+• Architect scalable microservices and distributed systems
+• Optimize database queries and design efficient database schemas using PostgreSQL and MongoDB
+• Implement and maintain CI/CD pipelines using Git, Jenkins, and automated testing
+• Lead code reviews and mentor junior developers
+• Collaborate with cross-functional teams to deliver features on time
+• Implement security best practices and handle sensitive data appropriately
+• Troubleshoot and resolve production issues
+
+REQUIRED SKILLS & EXPERIENCE
+• 5+ years of professional Python development experience
+• Strong expertise in Python web frameworks (Django, Flask, or FastAPI)
+• Deep knowledge of relational databases (PostgreSQL, MySQL) and query optimization
+• Experience with RESTful API design and development
+• Proficiency with Git version control and GitHub/GitLab
+• Understanding of Agile/Scrum development methodologies
+• Strong problem-solving and analytical skills
+• Excellent communication and teamwork abilities
+
+TECHNICAL REQUIREMENTS
+• Proficiency in Python 3.7+
+• Experience with SQL and database design
+• Knowledge of microservices architecture
+• Familiarity with caching solutions (Redis)
+• Understanding of security best practices (JWT, OAuth, encryption)
+• Experience with Docker containerization
+• Knowledge of cloud platforms (AWS, Google Cloud, or Azure)
+
+PREFERRED QUALIFICATIONS
+• Experience with machine learning libraries (TensorFlow, scikit-learn, pandas)
+• Kubernetes orchestration experience
+• Experience with AWS services (EC2, S3, Lambda)
+• Knowledge of CI/CD tools (Jenkins, GitLab CI)
+• Open source contributions on GitHub
+• Bachelor's degree in Computer Science or related field
+• Experience leading technical teams
+
+NICE TO HAVE
+• Experience building NLP/AI applications
+• Knowledge of data engineering and ETL pipelines
+• Experience with message queues (RabbitMQ, Kafka)
+• Familiarity with serverless architectures
+
+WHAT WE OFFER
+• Competitive salary and benefits package
+• Remote work flexibility
+• Health, dental, and vision insurance
+• 401(k) matching
+• Professional development opportunities
+• Collaborative and innovative work environment
+• Stock options for full-time employees
+
+HOW TO APPLY
+Submit your resume, cover letter, and GitHub profile to: careers@techsolutions.com
+
+APPLICATION DEADLINE
+Applications reviewed on a rolling basis until position is filled
+• Lead code reviews and mentor junior developers
+• Optimize application performance and scalability
+• Participate in system design and architecture decisions
+
+REQUIRED SKILLS & EXPERIENCE
+• 5+ years of professional software development experience
+• Strong proficiency in Python, JavaScript/TypeScript, or Java
+• Experience with React, Vue.js, or Angular for frontend development
+• Solid understanding of relational and NoSQL databases
+• Experience with REST API design and implementation
+• Knowledge of AWS, Azure, or Google Cloud Platform
+• Familiarity with Docker and Kubernetes containerization
+• Experience with Git version control and code review practices
+• Strong problem-solving and analytical skills
+• Excellent communication and team collaboration abilities
+
+PREFERRED QUALIFICATIONS
+• Experience with machine learning frameworks (TensorFlow, PyTorch)
+• Knowledge of DevOps practices and CI/CD pipelines (Jenkins, GitLab CI, GitHub Actions)
+• Experience with microservices architecture
+• Understanding of security best practices and OWASP
+• Contributions to open-source projects
+• AWS or Google Cloud professional certifications
+• Agile/Scrum methodology experience
+• Experience with real-time data processing
+
+TECHNICAL STACK
+• Backend: Python (Django/Flask), Node.js/Express, TypeScript
+• Frontend: React, Vue.js, TypeScript, Tailwind CSS
+• Databases: PostgreSQL, MongoDB, Redis
+• Cloud: AWS (EC2, S3, Lambda, RDS), Google Cloud Platform
+• DevOps: Docker, Kubernetes, Jenkins, GitLab CI/CD, Terraform
+• Tools: Git, Jira, Confluence, VS Code
+
+WHAT WE OFFER
+• Competitive salary and comprehensive benefits
+• Stock options for key contributors
+• Flexible work-from-home policy
+• Professional development budget ($5,000/year)
+• Modern tech stack and tools
+• Collaborative and innovative work environment
+• Health, dental, and vision insurance
+• Paid time off (25 days/year)
+• 401(k) matching
+
+APPLICATION REQUIREMENTS
+• Resume with relevant work experience
+• Portfolio or GitHub profile showcasing your work
+• Cover letter explaining your interest in the role
+• References from previous employers or colleagues
+
+HOW TO APPLY
+Submit your application through our careers portal at careers.cloudtech.com or email your resume to careers@cloudtech.com
+
+EQUAL OPPORTUNITY
+CloudTech Innovations is an Equal Opportunity Employer. We celebrate diversity and are committed to creating an inclusive environment for all employees.
+
+INTERVIEW PROCESS
+1. Phone screening with HR (30 minutes)
+2. Technical assessment or coding challenge (60-90 minutes)
+3. Round 1: Technical interview with senior engineer (60 minutes)
+4. Round 2: System design interview (60 minutes)
+5. Final round: Interview with hiring manager and team (45 minutes)
+
+All candidates are evaluated based on technical skills, problem-solving ability, and cultural fit.

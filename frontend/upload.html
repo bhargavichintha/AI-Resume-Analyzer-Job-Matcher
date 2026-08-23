@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>📄 Resume Matcher</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="upload.html" class="active">Upload Resume</a></li>
+                <li><a href="history.html">History</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Upload Your Resume</h1>
+            <p>Choose how you'd like to provide your resume</p>
+        </div>
+
+        <div class="upload-section">
+            <div class="upload-card">
+                <h2>Method 1: Upload File</h2>
+                <p class="upload-description">Supported formats: PDF, DOCX, DOC, TXT</p>
+                
+                <div class="file-upload-area" id="dropZone">
+                    <div class="upload-icon">📁</div>
+                    <h3>Drag & Drop Your Resume</h3>
+                    <p>or</p>
+                    <label class="file-input-label">
+                        Browse Files
+                        <input type="file" id="fileInput" accept=".pdf,.docx,.doc,.txt" hidden>
+                    </label>
+                    <p class="file-size-hint">Max file size: 16MB</p>
+                </div>
+
+                <div id="fileInfo" class="file-info" style="display: none;">
+                    <p>✓ File selected: <span id="fileName"></span></p>
+                    <button class="btn btn-secondary" onclick="clearFile()">Clear</button>
+                </div>
+            </div>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <div class="upload-card">
+                <h2>Method 2: Paste Text</h2>
+                <p class="upload-description">Directly paste your resume content</p>
+                
+                <textarea id="resumeText" class="resume-textarea" placeholder="Paste your resume content here...
+Example:
+John Doe
+john@email.com
+(555) 123-4567
+
+Education:
+Bachelor of Science in Computer Science
+University Name, 2020
+
+Experience:
+Software Developer at Tech Company
+- Developed web applications using Python and JavaScript
+- Improved system performance by 40%
+
+Skills:
+Python, JavaScript, React, Django, SQL, Git"></textarea>
+                
+                <div class="text-info">
+                    <span id="charCount">0</span> / 1000000 characters
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button id="extractBtn" class="btn btn-primary" onclick="extractResume()">
+                <span id="extractBtnText">Extract Resume Data</span>
+                <span id="extractSpinner" class="spinner" style="display: none;"></span>
+            </button>
+            <a href="index.html" class="btn btn-secondary">Cancel</a>
+        </div>
+
+        <div id="extractedData" class="extracted-data-section" style="display: none;">
+            <h2>Extracted Resume Information</h2>
+            
+            <div class="extracted-info-grid">
+                <div class="info-item">
+                    <h4>Name</h4>
+                    <p id="extractedName">-</p>
+                </div>
+                <div class="info-item">
+                    <h4>Email</h4>
+                    <p id="extractedEmail">-</p>
+                </div>
+                <div class="info-item">
+                    <h4>Phone</h4>
+                    <p id="extractedPhone">-</p>
+                </div>
+            </div>
+
+            <div class="extracted-section">
+                <h4>Skills Detected</h4>
+                <div id="extractedSkills" class="skills-tags"></div>
+            </div>
+
+            <div class="extracted-section">
+                <h4>Education</h4>
+                <ul id="extractedEducation"></ul>
+            </div>
+
+            <div class="extracted-section">
+                <h4>Experience</h4>
+                <ul id="extractedExperience"></ul>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="proceedToAnalysis()">
+                    Proceed to Analysis →
+                </button>
+                <button class="btn btn-secondary" onclick="resetForm()">Start Over</button>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="alert alert-error" style="display: none;">
+            <strong>Error:</strong> <span id="errorText"></span>
+        </div>
+
+        <div id="successMessage" class="alert alert-success" style="display: none;">
+            <strong>Success!</strong> <span id="successText"></span>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AI Resume Analyzer & Job Matcher</p>
+        </div>
+    </footer>
+
+    <script src="js/upload.js"></script>
+</body>
+</html>

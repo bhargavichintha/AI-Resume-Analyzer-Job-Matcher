@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze Resume - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>📄 Resume Matcher</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="upload.html">Upload Resume</a></li>
+                <li><a href="history.html">History</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="analysisForm" class="analysis-form">
+            <h2>Resume Analysis</h2>
+            
+            <div class="form-group">
+                <label>Resume Name (Optional)</label>
+                <input type="text" id="resumeName" placeholder="e.g., John_Doe_Resume" value="resume">
+            </div>
+
+            <div class="form-group">
+                <label>Resume Content</label>
+                <textarea id="resumeText" class="form-textarea" readonly placeholder="Resume will appear here"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Job Description *</label>
+                <textarea id="jobDescription" class="form-textarea" placeholder="Paste the job description here...
+
+Example:
+Position: Senior Python Developer
+Company: Tech Company
+Requirements:
+- 5+ years of Python experience
+- Knowledge of Django/Flask
+- Experience with PostgreSQL
+- Git proficiency
+- AWS cloud experience
+
+Responsibilities:
+- Design and develop scalable backend systems
+- Optimize database queries
+- Implement REST APIs
+- Mentor junior developers"></textarea>
+                <div class="text-info">
+                    <span id="jobCharCount">0</span> / 500000 characters
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="analyzeBtn" class="btn btn-primary" onclick="startAnalysis()">
+                    <span id="analyzeBtnText">Analyze Resume</span>
+                    <span id="analyzeSpinner" class="spinner" style="display: none;"></span>
+                </button>
+                <button id="loadSampleBtn" class="btn btn-secondary" onclick="loadSampleData()">
+                    Load Sample Data
+                </button>
+                <a href="upload.html" class="btn btn-secondary">Upload Different Resume</a>
+            </div>
+        </div>
+
+        <div id="analysisResults" class="analysis-results" style="display: none;">
+            
+            <!-- Score Card -->
+            <div class="score-card">
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span class="score-value" id="scoreValue">-</span>
+                        <span class="score-label">/100</span>
+                    </div>
+                    <div class="score-info">
+                        <h2>Match Score</h2>
+                        <p id="scoreInterpretation"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resume Summary -->
+            <div class="summary-section">
+                <h3>Extracted Resume Information</h3>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <label>Name</label>
+                        <p id="summaryName">-</p>
+                    </div>
+                    <div class="summary-item">
+                        <label>Email</label>
+                        <p id="summaryEmail">-</p>
+                    </div>
+                    <div class="summary-item">
+                        <label>Phone</label>
+                        <p id="summaryPhone">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="results-section">
+                <div class="section-header">
+                    <h3>🎯 Skill Matching</h3>
+                </div>
+                
+                <div class="skills-comparison">
+                    <div class="skills-column">
+                        <h4>✓ Matched Skills</h4>
+                        <div id="matchedSkills" class="skills-list"></div>
+                        <p id="matchedCount" class="skills-count"></p>
+                    </div>
+                    <div class="skills-column">
+                        <h4>✗ Missing Skills</h4>
+                        <div id="missingSkills" class="skills-list"></div>
+                        <p id="missingCount" class="skills-count"></p>
+                    </div>
+                </div>
+
+                <div class="keywords-section">
+                    <h4>🔑 Important Missing Keywords</h4>
+                    <div id="missingKeywords" class="keywords-list"></div>
+                </div>
+            </div>
+
+            <!-- Strengths & Weaknesses -->
+            <div class="strengths-weaknesses">
+                <div class="strength-box">
+                    <h4>💪 Strengths</h4>
+                    <ul id="strengthsList"></ul>
+                </div>
+                <div class="weakness-box">
+                    <h4>⚠️ Weaknesses</h4>
+                    <ul id="weaknessList"></ul>
+                </div>
+            </div>
+
+            <!-- Suggestions -->
+            <div class="results-section">
+                <div class="section-header">
+                    <h3>💡 AI Suggestions for Improvement</h3>
+                </div>
+                <ul id="suggestionsList" class="suggestions-list"></ul>
+            </div>
+
+            <!-- Rewritten Bullets -->
+            <div class="results-section">
+                <div class="section-header">
+                    <h3>✍️ Rewritten Bullet Points</h3>
+                    <p class="section-description">Stronger, more impactful versions of your resume bullets</p>
+                </div>
+                <ul id="bulletsList" class="bullets-list"></ul>
+            </div>
+
+            <!-- Job Recommendations -->
+            <div class="results-section">
+                <div class="section-header">
+                    <h3>👔 Recommended Job Roles</h3>
+                    <p class="section-description">Positions that match your skill profile</p>
+                </div>
+                <div id="rolesList" class="roles-list"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="results-actions">
+                <button class="btn btn-primary" onclick="saveAnalysis()">Save This Analysis</button>
+                <button class="btn btn-secondary" onclick="downloadResults()">Download Results</button>
+                <a href="upload.html" class="btn btn-secondary">Analyze Another Resume</a>
+                <a href="history.html" class="btn btn-secondary">View History</a>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-state" style="display: none;">
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+            </div>
+            <h3>Analyzing your resume...</h3>
+            <p>Using AI to generate comprehensive insights and recommendations</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="alert alert-error" style="display: none;">
+            <strong>Error:</strong> <span id="errorText"></span>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AI Resume Analyzer & Job Matcher</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/analyze.js"></script>
+    <script src="js/chart-config.js"></script>
+</body>
+</html>

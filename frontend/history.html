@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis History - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>📄 Resume Matcher</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="upload.html">Upload Resume</a></li>
+                <li><a href="history.html" class="active">History</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Analysis History</h1>
+            <p>View and manage your previous resume analyses</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <h3 id="totalAnalyses">0</h3>
+                <p>Total Analyses</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="avgScore">0</h3>
+                <p>Average Score</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="bestScore">0</h3>
+                <p>Best Score</p>
+            </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="search-section">
+            <input type="text" id="searchInput" placeholder="Search analyses..." class="search-input">
+            <button class="btn btn-secondary" onclick="searchAnalyses()">Search</button>
+            <button class="btn btn-secondary" onclick="loadHistory()">Reset</button>
+        </div>
+
+        <!-- Analytics Chart -->
+        <div class="chart-container" style="display: none;">
+            <h3>Score Trends</h3>
+            <canvas id="trendChart"></canvas>
+        </div>
+
+        <!-- History Table -->
+        <div class="history-section">
+            <h2>Your Analyses</h2>
+            
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h3>No analyses yet</h3>
+                <p>Start by uploading your resume and analyzing it against job descriptions</p>
+                <a href="upload.html" class="btn btn-primary">Upload Resume</a>
+            </div>
+
+            <div id="historySections" style="display: none;">
+                <div class="history-list" id="historyList">
+                    <!-- History items will be loaded here -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination" style="display: none;">
+                    <button class="btn btn-secondary" onclick="previousPage()" id="prevBtn">← Previous</button>
+                    <span id="pageInfo">Page 1</span>
+                    <button class="btn btn-secondary" onclick="nextPage()" id="nextBtn">Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="alert alert-error" style="display: none;">
+            <strong>Error:</strong> <span id="errorText"></span>
+        </div>
+
+        <!-- Loading -->
+        <div id="loadingState" class="loading-state" style="display: none;">
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+            </div>
+            <h3>Loading history...</h3>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AI Resume Analyzer & Job Matcher</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Load history on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadHistory();
+        });
+
+        let currentPage = 1;
+        const pageLimit = 10;
+
+        async function loadHistory() {
+            const loadingState = document.getElementById('loadingState');
+            const historyList = document.getElementById('historyList');
+            const emptyState = document.getElementById('emptyState');
+            const historySections = document.getElementById('historySections');
+            const errorMessage = document.getElementById('errorMessage');
+
+            loadingState.style.display = 'flex';
+            errorMessage.style.display = 'none';
+            currentPage = 1;
+
+            try {
+                const response = await fetch(`/api/history?page=${currentPage}&limit=${pageLimit}`);
+                const data = await response.json();
+
+                loadingState.style.display = 'none';
+
+                if (!data.success) {
+                    throw new Error(data.error || 'Failed to load history');
+                }
+
+                const analyses = data.analyses;
+
+                if (analyses.length === 0) {
+                    emptyState.style.display = 'flex';
+                    historySections.style.display = 'none';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+                historySections.style.display = 'block';
+
+                historyList.innerHTML = analyses.map(analysis => `
+                    <div class="history-item">
+                        <div class="history-header">
+                            <div class="history-title">
+                                <h3>${analysis.resume_name}</h3>
+                                <p>${new Date(analysis.created_at).toLocaleDateString()}</p>
+                            </div>
+                            <div class="history-score">
+                                <span class="score-badge ${getScoreBadgeClass(analysis.matching_score)}">
+                                    ${analysis.matching_score}/100
+                                </span>
+                            </div>
+                        </div>
+                        <p class="history-job">${analysis.job_description.substring(0, 100)}...</p>
+                        <div class="history-actions">
+                            <button class="btn btn-secondary" onclick="viewAnalysis(${analysis.id})">View Full</button>
+                            <button class="btn btn-secondary" onclick="deleteAnalysis(${analysis.id})">Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Load statistics
+                await loadStatistics();
+
+                // Update pagination
+                updatePagination(data.total > pageLimit);
+
+            } catch (error) {
+                loadingState.style.display = 'none';
+                errorMessage.style.display = 'block';
+                document.getElementById('errorText').textContent = error.message;
+            }
+        }
+
+        async function loadStatistics() {
+            try {
+                const response = await fetch('/api/statistics');
+                const data = await response.json();
+
+                if (data.success) {
+                    const stats = data.statistics;
+                    document.getElementById('totalAnalyses').textContent = stats.total_analyses;
+                    document.getElementById('avgScore').textContent = Math.round(stats.average_score);
+                    document.getElementById('bestScore').textContent = '95'; // Example
+                }
+            } catch (error) {
+                console.log('Could not load statistics');
+            }
+        }
+
+        async function searchAnalyses() {
+            const query = document.getElementById('searchInput').value.trim();
+            
+            if (!query || query.length < 2) {
+                alert('Search term must be at least 2 characters');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.error || 'Search failed');
+                }
+
+                const historyList = document.getElementById('historyList');
+                const historySections = document.getElementById('historySections');
+
+                if (data.results.length === 0) {
+                    historyList.innerHTML = '<p style="text-align: center; padding: 20px;">No results found</p>';
+                    return;
+                }
+
+                historyList.innerHTML = data.results.map(analysis => `
+                    <div class="history-item">
+                        <div class="history-header">
+                            <div class="history-title">
+                                <h3>${analysis.resume_name}</h3>
+                                <p>${new Date(analysis.created_at).toLocaleDateString()}</p>
+                            </div>
+                            <div class="history-score">
+                                <span class="score-badge ${getScoreBadgeClass(analysis.matching_score)}">
+                                    ${analysis.matching_score}/100
+                                </span>
+                            </div>
+                        </div>
+                        <div class="history-actions">
+                            <button class="btn btn-secondary" onclick="viewAnalysis(${analysis.id})">View Full</button>
+                            <button class="btn btn-secondary" onclick="deleteAnalysis(${analysis.id})">Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                historySections.style.display = 'block';
+
+            } catch (error) {
+                alert('Search error: ' + error.message);
+            }
+        }
+
+        async function viewAnalysis(id) {
+            try {
+                const response = await fetch(`/api/analysis/${id}`);
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.error || 'Failed to load analysis');
+                }
+
+                // Store analysis data and redirect to results page
+                localStorage.setItem('analysisData', JSON.stringify(data.analysis));
+                window.location.href = 'results.html?id=' + id;
+
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function deleteAnalysis(id) {
+            if (!confirm('Are you sure you want to delete this analysis?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/analysis/${id}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.error || 'Failed to delete analysis');
+                }
+
+                alert('Analysis deleted successfully');
+                loadHistory();
+
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        function updatePagination(showPagination) {
+            const pagination = document.getElementById('pagination');
+            const pageInfo = document.getElementById('pageInfo');
+            pagination.style.display = showPagination ? 'flex' : 'none';
+            pageInfo.textContent = `Page ${currentPage}`;
+        }
+
+        function nextPage() {
+            currentPage++;
+            loadHistory();
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                loadHistory();
+            }
+        }
+
+        function getScoreBadgeClass(score) {
+            if (score >= 80) return 'excellent';
+            if (score >= 60) return 'good';
+            if (score >= 40) return 'fair';
+            return 'poor';
+        }
+    </script>
+</body>
+</html>
